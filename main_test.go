@@ -88,7 +88,7 @@ func TestPassthrough(t *testing.T){
   {"oauth",func(r *http.Request){r.URL.Path="/oauth/token"}},
   {"other-host",func(r *http.Request){r.Host="other.host"}},
   {"no-auth",func(r *http.Request){r.Header.Del("Authorization")}},
-  {"not-tool",func(r *http.Request){r.Body=io.NopCloser(strings.NewReader(`{"method":"initialize"}`))}},
+  {"not-tool",func(r *http.Request){body:=`{"method":"initialize"}`;r.Body=io.NopCloser(strings.NewReader(body));r.ContentLength=int64(len(body))}},
   {"get",func(r *http.Request){r.Method="GET"}},
   {"not-json",func(r *http.Request){r.Header.Set("Content-Type","text/plain")}},
   {"encoded",func(r *http.Request){r.Header.Set("Content-Encoding","gzip")}},

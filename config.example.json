@@ -1,0 +1,19 @@
+{
+  "listen": "0.0.0.0:3100",
+  "upstream": "http://127.0.0.1:3000",
+  "compatibility": {
+    "enabled": true,
+    "hosts": [
+      "mcp.swaws.dev"
+    ],
+    "user_agents": [
+      "Google"
+    ],
+    "paths": [
+      "/mcp/MCPGroup"
+    ],
+    "require_authorization": true,
+    "max_request_bytes": 1048576,
+    "max_response_bytes": 8388608
+  }
+}

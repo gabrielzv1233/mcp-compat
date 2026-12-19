@@ -1,0 +1,4 @@
+/mcp-compat
+/config.json
+*.test
+*.out

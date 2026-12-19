@@ -1,0 +1,21 @@
+[Unit]
+Description=MCP compatibility shim
+After=network-online.target mcphub.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=mcphub
+Group=mcphub
+ExecStart=/usr/local/bin/mcp-compat -config /etc/mcp-compat/config.json
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

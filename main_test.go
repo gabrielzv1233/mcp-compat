@@ -145,11 +145,12 @@ func TestSSEStreamsBeforeEnd(t *testing.T){
  close(release)
 }
 func TestOversizeResponse(t *testing.T){
+ giant:=`{"jsonrpc":"2.0","id":1,"result":{"content":[{"type":"resource","resource":{"uri":"a","text":"`+strings.Repeat("x",2048)+`"}}]}}`
  s:=serverShim(t,http.HandlerFunc(func(w http.ResponseWriter,r *http.Request){
   w.Header().Set("Content-Type","application/json")
-  w.Write([]byte(fixture))
+  w.Write([]byte(giant))
  }))
  s.cfg.Compatibility.MaxResponseBytes=1024
  w:=httptest.NewRecorder();s.ServeHTTP(w,makeRequest("/mcp/MCPGroup","POST"))
- if w.Body.String()!=fixture{t.Fatalf("oversized result changed")}
+ if w.Body.String()!=giant{t.Fatalf("oversized result changed")}
 }
